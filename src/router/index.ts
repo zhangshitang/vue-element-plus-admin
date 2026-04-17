@@ -10,7 +10,6 @@ export const constantRouterMap: AppRouteRecordRaw[] = [
   {
     path: '/',
     component: Layout,
-    redirect: '/level',
     name: 'Root',
     meta: {
       hidden: true
@@ -19,7 +18,7 @@ export const constantRouterMap: AppRouteRecordRaw[] = [
   {
     path: '/redirect',
     component: Layout,
-    name: 'Redirect',
+    name: 'RedirectParent',
     children: [
       {
         path: '/redirect/:path(.*)',
@@ -33,16 +32,16 @@ export const constantRouterMap: AppRouteRecordRaw[] = [
       noTagsView: true
     }
   },
-  {
-    path: '/login',
-    component: () => import('@/views/Login/Login.vue'),
-    name: 'Login',
-    meta: {
-      hidden: true,
-      title: t('router.login'),
-      noTagsView: true
-    }
-  },
+  // {
+  //   path: '/login',
+  //   component: () => import('@/views/Login/Login.vue'),
+  //   name: 'Login',
+  //   meta: {
+  //     hidden: true,
+  //     title: t('router.login'),
+  //     noTagsView: true
+  //   }
+  // },
   {
     path: '/404',
     component: () => import('@/views/Error/404.vue'),
@@ -125,7 +124,7 @@ const router = createRouter({
 })
 
 export const resetRouter = (): void => {
-  const resetWhiteNameList = ['Redirect', 'Login', 'NoFind', 'Root']
+  const resetWhiteNameList = ['RedirectParent', 'Redirect', 'Login', 'NoFind', 'Root']
   router.getRoutes().forEach((route) => {
     const { name } = route
     if (name && !resetWhiteNameList.includes(name as string)) {

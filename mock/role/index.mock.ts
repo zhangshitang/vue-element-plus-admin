@@ -5,6 +5,26 @@ const timeout = 1000
 
 const adminList = [
   {
+    path: '/home',
+    component: '#',
+    redirect: '/home/home',
+    name: 'HomeParnet',
+    meta: {
+      title: 'router.home',
+      icon: 'carbon:home'
+    },
+    children: [
+      {
+        path: 'home',
+        name: 'Home',
+        component: 'views/Home/home',
+        meta: {
+          title: 'router.home'
+        }
+      }
+    ]
+  },
+  {
     path: '/level',
     component: '#',
     redirect: '/level/menu1/menu1-1/menu1-1-1',
@@ -82,9 +102,15 @@ export default [
     timeout,
     response: ({ query }) => {
       const { roleName } = query
+      if (roleName === 'test') {
+        return {
+          code: SUCCESS_CODE,
+          data: testList
+        }
+      }
       return {
         code: SUCCESS_CODE,
-        data: roleName === 'admin' ? adminList : testList
+        data: adminList
       }
     }
   }

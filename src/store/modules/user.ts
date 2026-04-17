@@ -3,7 +3,7 @@ import { store } from '../index'
 import { UserLoginType, UserType } from '@/api/login/types'
 import { ElMessageBox } from 'element-plus'
 import { useI18n } from '@/hooks/web/useI18n'
-import { loginOutApi } from '@/api/login'
+import keycloak from '@/utils/keycloak'
 import { useTagsViewStore } from './tagsView'
 import router from '@/router'
 
@@ -61,7 +61,7 @@ export const useUserStore = defineStore('user', {
     setRoleRouters(roleRouters: string[] | AppCustomRouteRecordRaw[]) {
       this.roleRouters = roleRouters
     },
-    logoutConfirm() {
+    async logoutConfirm() {
       const { t } = useI18n()
       ElMessageBox.confirm(t('common.loginOutMessage'), t('common.reminder'), {
         confirmButtonText: t('common.ok'),
@@ -69,10 +69,11 @@ export const useUserStore = defineStore('user', {
         type: 'warning'
       })
         .then(async () => {
-          const res = await loginOutApi().catch(() => {})
-          if (res) {
-            this.reset()
-          }
+          // 调用 Keycloak 登出
+          await keycloak.logout({
+            redirectUri: window.location.origin
+          })
+          this.reset()
         })
         .catch(() => {})
     },

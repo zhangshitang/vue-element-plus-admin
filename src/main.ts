@@ -33,8 +33,20 @@ import App from './App.vue'
 
 import './permission'
 
+import keycloak from './utils/keycloak'
 // 创建实例
 const setupAll = async () => {
+  // 初始化 Keycloak
+  const authenticated = await keycloak.init({
+    onLoad: 'check-sso',
+    silentCheckSsoRedirectUri: window.location.origin + '/silent-check-sso.html',
+    pkceMethod: 'S256',
+    checkLoginIframe: false
+  })
+
+  if (authenticated) {
+    console.log('用户已认证')
+  }
   const app = createApp(App)
 
   await setupI18n(app)

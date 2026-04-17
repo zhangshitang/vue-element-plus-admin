@@ -7,6 +7,7 @@ import { ref, computed } from 'vue'
 import LockPage from './components/LockPage.vue'
 import { useLockStore } from '@/store/modules/lock'
 import { useUserStore } from '@/store/modules/user'
+import keycloak from '@/utils/keycloak'
 
 const userStore = useUserStore()
 
@@ -34,6 +35,15 @@ const lockScreen = () => {
 const toDocument = () => {
   window.open('https://element-plus-admin-doc.cn/')
 }
+
+// 登录
+const signIn = async () => {
+  // 跳转到 Keycloak 登录，确保 redirectUri 包含 # 符号
+  const redirectUri = window.location.origin + '/#/successLogin'
+  keycloak.login({
+    redirectUri: redirectUri
+  })
+}
 </script>
 
 <template>
@@ -50,13 +60,16 @@ const toDocument = () => {
     </div>
     <template #dropdown>
       <ElDropdownMenu>
-        <ElDropdownItem>
+        <ElDropdownItem v-if="!keycloak.userInfo">
+          <div @click="signIn">{{ t('common.login') }}</div>
+        </ElDropdownItem>
+        <ElDropdownItem v-if="keycloak.userInfo">
           <div @click="toDocument">{{ t('common.document') }}</div>
         </ElDropdownItem>
-        <ElDropdownItem divided>
+        <ElDropdownItem v-if="keycloak.userInfo" divided>
           <div @click="lockScreen">{{ t('lock.lockScreen') }}</div>
         </ElDropdownItem>
-        <ElDropdownItem>
+        <ElDropdownItem v-if="keycloak.userInfo">
           <div @click="loginOut">{{ t('common.loginOut') }}</div>
         </ElDropdownItem>
       </ElDropdownMenu>
